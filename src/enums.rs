@@ -13,9 +13,12 @@ macro_rules! wire_enum {
         fallback $fb:ident
     ) => {
         $(#[$meta])*
+        ///
+        /// Discriminants are the wire values, so `as u8` equals `raw()`.
         #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        #[repr(u8)]
         pub enum $name {
-            $( $(#[$vmeta])* $var, )*
+            $( $(#[$vmeta])* $var = $val, )*
         }
 
         impl $name {
@@ -307,6 +310,14 @@ mod tests {
         for &(raw, _) in RearWiper::VALUES {
             assert_eq!(RearWiper::from_raw(raw).raw(), raw);
         }
+    }
+
+    #[test]
+    fn as_u8_casts_give_wire_values() {
+        assert_eq!(ResetReason::Unknown as u8, 15);
+        assert_eq!(CruiseState::Unknown as u8, 255);
+        assert_eq!(FrontWiper::Invalid as u8, 7);
+        assert_eq!(Node::Hvac as u8, 6);
     }
 
     #[test]
