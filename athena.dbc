@@ -1,0 +1,500 @@
+VERSION "athena-can"
+
+NS_ :
+	CM_
+	VAL_
+
+BS_:
+
+BU_: ENG PWR OVHD CNSL DISP HVAC CLUS
+
+BO_ 256 ENG_FAST: 8 ENG
+ SG_ Boost : 0|16@1- (0.1,0) [-3276.8|3276.6] "kPa" Vector__XXX
+ SG_ IntakeAirTemp : 16|12@1+ (0.1,-50) [-50|359.4] "degC" Vector__XXX
+ SG_ CoolantTemp : 28|12@1+ (0.1,-50) [-50|359.4] "degC" Vector__XXX
+ SG_ EGT : 40|11@1+ (1,0) [0|2046] "degC" Vector__XXX
+ SG_ EngineSpeed : 51|13@1+ (1,0) [0|8190] "rpm" Vector__XXX
+
+BO_ 257 ENG_SLOW: 8 ENG
+ SG_ IntercoolerWaterTemp : 0|12@1+ (0.1,-50) [-50|359.4] "degC" Vector__XXX
+ SG_ OutsideAirTemp : 12|12@1+ (0.1,-50) [-50|359.4] "degC" Vector__XXX
+ SG_ FuelLevel : 24|10@1+ (0.1,0) [0|102.2] "%" Vector__XXX
+ SG_ FuelSenderRaw : 34|12@1+ (1,0) [0|4094] "counts" Vector__XXX
+ SG_ AuxFuelLowPressure : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultBoostSensor : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultIntakeAirTemp : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultEGT : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultCoolantTemp : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultIntercoolerWaterTemp : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultOutsideAirTemp : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultFuelSender : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultVehicleSpeed : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultEngineSpeed : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 258 SPEED: 6 ENG
+ SG_ VehicleSpeed : 0|16@1+ (0.01,0) [0|655.34] "km/h" Vector__XXX
+ SG_ SpeedPulseTotal : 16|32@1+ (1,0) [0|4294967295] "pulses" Vector__XXX
+
+BO_ 272 BATTERY: 7 ENG
+ SG_ BatteryVoltage : 0|16@1+ (0.001,0) [0|65.534] "V" Vector__XXX
+ SG_ BatteryCurrent : 16|16@1- (0.1,0) [-3276.8|3276.6] "A" Vector__XXX
+ SG_ StateOfCharge : 32|16@1+ (0.1,0) [0|6553.4] "%" Vector__XXX
+ SG_ ShuntLinkStatus : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 288 CRUISE_STATUS: 4 ENG
+ SG_ CruiseState : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ SetSpeed : 8|8@1+ (1,0) [0|255] "mph" Vector__XXX
+ SG_ ResumableSpeedStored : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CancelCounter : 20|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ FaultCode : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 512 OVHD_SWITCHES: 6 OVHD
+ SG_ Head : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Tail : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FogFront : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FogRear : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DRL : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DoorLights : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ EngineCutoff : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FrontWiper : 8|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ RearWiper : 11|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ WashFront : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ WashRear : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FwdDome : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ AftDome : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Intercooler : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ AuxFuel : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ EngFan : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ WheelHeat : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ MirrorHeat : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ EngFireLamp : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ AgentSquibLamp : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ AgentDischLamp : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PreheatPressCounter : 32|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ ShorePwrEjectPressCounter : 36|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ RearDefPressCounter : 40|4@1+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 513 OVHD_ANALOG: 4 OVHD
+ SG_ PanelLevel : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FloodLevel : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ MapLevel : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Lights : 24|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 528 CNSL_INPUTS: 5 CNSL
+ SG_ ATArm : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ RearLock : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BatteryKey : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ SeatHeatLeft : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SeatHeatRight : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ SetPressCounter : 8|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ ResPressCounter : 12|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ CnclPressCounter : 16|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ DoorsLockPressCounter : 20|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ DoorsUnlockPressCounter : 24|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ SpeedAdjustTotal : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 544 DISP_EVENTS: 7 DISP
+ SG_ TripAResetCounter : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ OdometerOffsetSetCounter : 4|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ FuelCalStepCounter : 8|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ OdometerOffset : 16|32@1+ (1,0) [0|4294967295] "m" Vector__XXX
+ SG_ CalibrationPointIndex : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 545 DISP_TRIP: 8 DISP
+ SG_ Mux M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ TripADistance m0 : 8|32@1+ (1,0) [0|4294967295] "m" Vector__XXX
+ SG_ TripAElapsed m0 : 40|24@1+ (1,0) [0|16777215] "s" Vector__XXX
+ SG_ Odometer m1 : 8|32@1+ (1,0) [0|4294967295] "m" Vector__XXX
+ SG_ TankAverage m1 : 40|16@1+ (0.01,0) [0|655.34] "L/100km" Vector__XXX
+ SG_ Range m2 : 8|16@1+ (0.1,0) [0|6553.4] "km" Vector__XXX
+
+BO_ 768 PWR_STATUS: 8 PWR
+ SG_ Ch1State : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch2State : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch3State : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch4State : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch5State : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch6State : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch7State : 12|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch8State : 14|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch9State : 16|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch10State : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch11State : 20|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch12State : 22|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch13State : 24|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch14State : 26|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch15State : 28|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch16State : 30|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch17State : 32|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch18State : 34|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch19State : 36|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch20State : 38|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch21State : 40|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch22State : 42|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch23State : 44|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch24State : 46|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch25State : 48|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch26State : 50|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Ch27State : 52|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ShorePowerConnected : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BlockHeaterOn : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ GlowActive : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FrontWiperParked : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ RearWiperParked : 58|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DriverDoorLocked : 59|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ AnyDoorOpen : 60|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ LeftFlasherOn : 61|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ RightFlasherOn : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 769 PWR_CURRENTS: 7 PWR
+ SG_ Mux M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Ch1Current m0 : 8|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch2Current m0 : 24|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch3Current m0 : 40|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch4Current m1 : 8|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch5Current m1 : 24|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch6Current m1 : 40|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch7Current m2 : 8|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch8Current m2 : 24|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch9Current m2 : 40|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch10Current m3 : 8|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch11Current m3 : 24|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch12Current m3 : 40|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch13Current m4 : 8|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch14Current m4 : 24|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch15Current m4 : 40|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch16Current m5 : 8|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch17Current m5 : 24|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch18Current m5 : 40|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch19Current m6 : 8|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch20Current m6 : 24|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch21Current m6 : 40|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch22Current m7 : 8|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch23Current m7 : 24|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch24Current m7 : 40|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch25Current m8 : 8|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch26Current m8 : 24|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+ SG_ Ch27Current m8 : 40|16@1+ (0.01,0) [0|655.34] "A" Vector__XXX
+
+BO_ 1024 HVAC_CMD: 4 OVHD
+ SG_ SetTemperature : 0|16@1- (0.01,0) [-327.68|327.67] "degC" Vector__XXX
+ SG_ Off : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Auto : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ AC : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Recirc : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Defrost : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Upper : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Lower : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Fan : 24|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Sequence : 28|4@1+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 1025 HVAC_STATUS: 8 HVAC
+ SG_ CabinTemperature : 0|16@1- (0.01,0) [-327.68|327.66] "degC" Vector__XXX
+ SG_ OffApplied : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ AutoApplied : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ ACApplied : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ RecircApplied : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DefrostApplied : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ UpperApplied : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ LowerApplied : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CompressorRunning : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BlowerDuty : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ AuxFanRequest : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CommandStaleHolding : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ SafeDefaultActive : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ InternalMode : 36|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ FaultPressureSwitchOpen : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultEvaporatorFreeze : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ ColdEngineLockout : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultCabinTempSensor : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultEvaporatorTempSensor : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultServoDriver : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FaultADC : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ EvaporatorTemperature : 48|16@1- (0.01,0) [-327.68|327.66] "degC" Vector__XXX
+
+BO_ 1280 CLUS_STATUS: 3 CLUS
+ SG_ ShutdownRequested : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ ShutdownDone : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ NightPaletteActive : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ RendererHealth : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FrameRate : 16|8@1+ (1,0) [0|255] "fps" Vector__XXX
+
+BO_ 1281 CLUS_ATTITUDE: 6 CLUS
+ SG_ RoadGrade : 0|16@1- (0.01,0) [-327.68|327.66] "%" Vector__XXX
+ SG_ BodyRoll : 16|16@1- (0.01,0) [-327.68|327.66] "deg" Vector__XXX
+ SG_ Heading : 32|16@1+ (0.01,0) [0|655.34] "deg" Vector__XXX
+
+BO_ 1793 HEARTBEAT_ENG: 8 ENG
+ SG_ NodeId : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PowerState : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ResetReason : 10|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Uptime : 16|24@1+ (1,0) [0|16777215] "s" Vector__XXX
+ SG_ FirmwareMajor : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FirmwareMinor : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ActiveFaultCount : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1794 HEARTBEAT_PWR: 8 PWR
+ SG_ NodeId : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PowerState : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ResetReason : 10|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Uptime : 16|24@1+ (1,0) [0|16777215] "s" Vector__XXX
+ SG_ FirmwareMajor : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FirmwareMinor : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ActiveFaultCount : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1795 HEARTBEAT_OVHD: 8 OVHD
+ SG_ NodeId : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PowerState : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ResetReason : 10|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Uptime : 16|24@1+ (1,0) [0|16777215] "s" Vector__XXX
+ SG_ FirmwareMajor : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FirmwareMinor : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ActiveFaultCount : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1796 HEARTBEAT_CNSL: 8 CNSL
+ SG_ NodeId : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PowerState : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ResetReason : 10|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Uptime : 16|24@1+ (1,0) [0|16777215] "s" Vector__XXX
+ SG_ FirmwareMajor : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FirmwareMinor : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ActiveFaultCount : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1797 HEARTBEAT_DISP: 8 DISP
+ SG_ NodeId : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PowerState : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ResetReason : 10|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Uptime : 16|24@1+ (1,0) [0|16777215] "s" Vector__XXX
+ SG_ FirmwareMajor : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FirmwareMinor : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ActiveFaultCount : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1798 HEARTBEAT_HVAC: 8 HVAC
+ SG_ NodeId : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PowerState : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ResetReason : 10|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Uptime : 16|24@1+ (1,0) [0|16777215] "s" Vector__XXX
+ SG_ FirmwareMajor : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FirmwareMinor : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ActiveFaultCount : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1799 HEARTBEAT_CLUS: 8 CLUS
+ SG_ NodeId : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ PowerState : 8|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ ResetReason : 10|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Uptime : 16|24@1+ (1,0) [0|16777215] "s" Vector__XXX
+ SG_ FirmwareMajor : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ FirmwareMinor : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ActiveFaultCount : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+CM_ BO_ 256 "ENG. every 50 ms";
+CM_ SG_ 256 Boost "Invalid = raw 0x7FFF. Gauge pressure; negative = vacuum";
+CM_ SG_ 256 IntakeAirTemp "Invalid = raw 0xFFF.";
+CM_ SG_ 256 CoolantTemp "Invalid = raw 0xFFF.";
+CM_ SG_ 256 EGT "Invalid = raw 0x7FF.";
+CM_ SG_ 256 EngineSpeed "Invalid = raw 0x1FFF.";
+CM_ BO_ 257 "ENG. every 200 ms. Bits 56-63 reserved.";
+CM_ SG_ 257 IntercoolerWaterTemp "Invalid = raw 0xFFF.";
+CM_ SG_ 257 OutsideAirTemp "Invalid = raw 0xFFF.";
+CM_ SG_ 257 FuelLevel "Invalid = raw 0x3FF. 0-1000. Calibrated percentage; the 60 s average applies on DISP";
+CM_ SG_ 257 FuelSenderRaw "Invalid = raw 0xFFF. ADC counts 0-4094; DISP applies the calibration table";
+CM_ SG_ 257 AuxFuelLowPressure "1 = pressure switch reads low";
+CM_ SG_ 257 FaultEGT "Thermocouple open or shorted";
+CM_ SG_ 257 FaultFuelSender "Out of range";
+CM_ BO_ 258 "ENG. every 20 ms";
+CM_ SG_ 258 VehicleSpeed "Invalid = raw 0xFFFF. 0-655.34 km/h";
+CM_ SG_ 258 SpeedPulseTotal "Counts since ENG boot, wraps at 2^32; consumers use the wrapping difference between frames";
+CM_ BO_ 272 "ENG. every 100 ms";
+CM_ SG_ 272 BatteryVoltage "Invalid = raw 0xFFFF.";
+CM_ SG_ 272 BatteryCurrent "Invalid = raw 0x7FFF. Positive = charging";
+CM_ SG_ 272 StateOfCharge "Invalid = raw 0xFFFF. 0-1000";
+CM_ BO_ 288 "ENG. every 100 ms and on change";
+CM_ SG_ 288 SetSpeed "0 = none stored; shown on SPD";
+CM_ SG_ 288 ResumableSpeedStored "Drives the RES lamp";
+CM_ SG_ 288 CancelCounter "Event counter: +1 on every cancel, including brake; CNSL flashes CNCL once per step";
+CM_ SG_ 288 FaultCode "Holds the last fault until ARM is cycled";
+CM_ BO_ 512 "OVHD. every 50 ms and on change. Bits 29-31 and 44-47 reserved. The air-conditioning korries, FAN, TEMP and HVAC OFF are not in this frame: OVHD sends them as levels in HVAC_CMD.";
+CM_ SG_ 512 DRL "1 AUTO, 0 OFF";
+CM_ SG_ 512 DoorLights "1 ARM";
+CM_ SG_ 512 EngineCutoff "Sensed. 1 CUTOFF";
+CM_ SG_ 512 WashFront "1 held";
+CM_ SG_ 512 WashRear "1 held";
+CM_ SG_ 512 EngFan "1 ON (forced), 0 AUTO";
+CM_ SG_ 512 EngFireLamp "Sensed. 1 FIRE lit";
+CM_ SG_ 512 AgentSquibLamp "Sensed. 1 lit";
+CM_ SG_ 512 AgentDischLamp "Sensed. 1 lit";
+CM_ SG_ 512 PreheatPressCounter "Event counter";
+CM_ SG_ 512 ShorePwrEjectPressCounter "Event counter";
+CM_ SG_ 512 RearDefPressCounter "Event counter";
+CM_ BO_ 513 "OVHD. every 100 ms. The TEMP set point travels only in HVAC_CMD.";
+CM_ SG_ 513 PanelLevel "0-255";
+CM_ SG_ 513 FloodLevel "0-255";
+CM_ SG_ 513 MapLevel "0-255";
+CM_ BO_ 528 "CNSL. every 50 ms and on change. Byte 0 bit 3 and byte 3 bits 4-7 reserved.";
+CM_ SG_ 528 ATArm "1 ARM";
+CM_ SG_ 528 RearLock "Sensed. 1 LOCK";
+CM_ SG_ 528 BatteryKey "Sensed. 1 ON";
+CM_ SG_ 528 SetPressCounter "Event counter";
+CM_ SG_ 528 ResPressCounter "Event counter";
+CM_ SG_ 528 CnclPressCounter "Event counter";
+CM_ SG_ 528 DoorsLockPressCounter "Event counter";
+CM_ SG_ 528 DoorsUnlockPressCounter "Event counter";
+CM_ SG_ 528 SpeedAdjustTotal "Wraps 255 -> 0. +1/-1 per slow detent, +5/-5 per fast (clockwise positive); ENG takes the signed 8-bit wrapping difference from the last frame as the mph change";
+CM_ BO_ 544 "DISP. on change. Byte 1 bits 4-7 reserved. Sent three times 20 ms apart on each change so a single lost frame doesn't drop an event (the counters make repeats harmless).";
+CM_ SG_ 544 TripAResetCounter "Event counter";
+CM_ SG_ 544 OdometerOffsetSetCounter "Event counter";
+CM_ SG_ 544 FuelCalStepCounter "Event counter; one step per recorded calibration point";
+CM_ SG_ 544 OdometerOffset "The offset now stored";
+CM_ SG_ 544 CalibrationPointIndex "0 = empty tank, 1-15 = steps recorded so far";
+CM_ BO_ 545 "DISP. every 1000 ms. Byte 0 is the multiplexer; each second DISP sends mux 0, 1 and 2 back to back. Unused bytes reserved. Displays convert to miles, mpg and gallons.";
+CM_ SG_ 545 TankAverage "Invalid = raw 0xFFFF.";
+CM_ SG_ 545 Range "Invalid = raw 0xFFFF.";
+CM_ BO_ 768 "PWR. every 100 ms. Channel numbering as the PWR channel list. Bit 63 reserved.";
+CM_ SG_ 768 ShorePowerConnected "AC sensed at the inlet";
+CM_ SG_ 768 GlowActive "Factory glow indicator (C130 pin 3)";
+CM_ SG_ 768 DriverDoorLocked "From the actuator's position switch";
+CM_ SG_ 768 AnyDoorOpen "Four doors and tailgate";
+CM_ BO_ 769 "PWR. every 500 ms. Byte 0 is the multiplexer m = 0-8; frame m carries channels 3m+1 to 3m+3. Each period PWR sends all nine frames back to back. Invalid (0xFFFF) = no current sense on that channel.";
+CM_ SG_ 769 Ch1Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch2Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch3Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch4Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch5Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch6Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch7Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch8Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch9Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch10Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch11Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch12Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch13Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch14Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch15Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch16Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch17Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch18Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch19Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch20Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch21Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch22Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch23Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch24Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch25Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch26Current "Invalid = raw 0xFFFF.";
+CM_ SG_ 769 Ch27Current "Invalid = raw 0xFFFF.";
+CM_ BO_ 1024 "OVHD. every 100 ms and on change. All flags are the driver's selected states, not presses: OVHD toggles them and sends the result. Byte 2 bit 7 and byte 3 bits 2-3 reserved.";
+CM_ SG_ 1024 SetTemperature "OVHD sends 1556-2944 (60-85 degF); HVAC clamps to 1550-2950";
+CM_ SG_ 1024 Off "1 = whole system off";
+CM_ SG_ 1024 Sequence "+1 every frame sent; staleness is judged on frame arrival, not on this";
+CM_ BO_ 1025 "HVAC. every 200 ms. Byte 4 bits 3 and 7, and byte 5 bit 7, reserved.";
+CM_ SG_ 1025 CabinTemperature "Invalid = raw 0x7FFF.";
+CM_ SG_ 1025 CompressorRunning "Drives the A/C COMP annunciator";
+CM_ SG_ 1025 BlowerDuty "0-255 as actually applied";
+CM_ SG_ 1025 AuxFanRequest "1 while the compressor is on; PWR runs the fan in AUTO";
+CM_ SG_ 1025 CommandStaleHolding "HVAC_CMD stale, last settings held";
+CM_ SG_ 1025 SafeDefaultActive "Hold time expired, or booted without a command";
+CM_ SG_ 1025 FaultPressureSwitchOpen "Compressor locked out";
+CM_ SG_ 1025 ColdEngineLockout "Not a fault; reported so DISP can say why there is no heat";
+CM_ SG_ 1025 FaultServoDriver "PCA9685";
+CM_ SG_ 1025 FaultADC "ADS1115";
+CM_ SG_ 1025 EvaporatorTemperature "Invalid = raw 0x7FFF.";
+CM_ BO_ 1280 "CLUS. every 200 ms. Byte 0 bits 3-7 reserved.";
+CM_ SG_ 1280 ShutdownRequested "CLUS has started its shutdown";
+CM_ SG_ 1280 ShutdownDone "Safe for PWR to cut channel 27";
+CM_ SG_ 1280 FrameRate "Over the last second";
+CM_ BO_ 1281 "CLUS. every 50 ms";
+CM_ SG_ 1281 RoadGrade "Invalid = raw 0x7FFF. Positive = uphill";
+CM_ SG_ 1281 BodyRoll "Invalid = raw 0x7FFF. Positive = right side down";
+CM_ SG_ 1281 Heading "Invalid = raw 0xFFFF. 0-35999, magnetic, 0 = north";
+CM_ BO_ 1793 "ENG. every 100 ms. Byte 1 bits 6-7 reserved.";
+CM_ SG_ 1793 NodeId "Matches the ID's low byte";
+CM_ SG_ 1793 PowerState "PWR's value is authoritative; other nodes send the state they are acting on";
+CM_ SG_ 1793 Uptime "Since boot; saturates at 0xFFFFFF";
+CM_ SG_ 1793 ActiveFaultCount "Saturates at 255";
+CM_ BO_ 1794 "PWR. every 100 ms. Byte 1 bits 6-7 reserved.";
+CM_ SG_ 1794 NodeId "Matches the ID's low byte";
+CM_ SG_ 1794 PowerState "PWR's value is authoritative; other nodes send the state they are acting on";
+CM_ SG_ 1794 Uptime "Since boot; saturates at 0xFFFFFF";
+CM_ SG_ 1794 ActiveFaultCount "Saturates at 255";
+CM_ BO_ 1795 "OVHD. every 100 ms. Byte 1 bits 6-7 reserved.";
+CM_ SG_ 1795 NodeId "Matches the ID's low byte";
+CM_ SG_ 1795 PowerState "PWR's value is authoritative; other nodes send the state they are acting on";
+CM_ SG_ 1795 Uptime "Since boot; saturates at 0xFFFFFF";
+CM_ SG_ 1795 ActiveFaultCount "Saturates at 255";
+CM_ BO_ 1796 "CNSL. every 100 ms. Byte 1 bits 6-7 reserved.";
+CM_ SG_ 1796 NodeId "Matches the ID's low byte";
+CM_ SG_ 1796 PowerState "PWR's value is authoritative; other nodes send the state they are acting on";
+CM_ SG_ 1796 Uptime "Since boot; saturates at 0xFFFFFF";
+CM_ SG_ 1796 ActiveFaultCount "Saturates at 255";
+CM_ BO_ 1797 "DISP. every 100 ms. Byte 1 bits 6-7 reserved.";
+CM_ SG_ 1797 NodeId "Matches the ID's low byte";
+CM_ SG_ 1797 PowerState "PWR's value is authoritative; other nodes send the state they are acting on";
+CM_ SG_ 1797 Uptime "Since boot; saturates at 0xFFFFFF";
+CM_ SG_ 1797 ActiveFaultCount "Saturates at 255";
+CM_ BO_ 1798 "HVAC. every 100 ms. Byte 1 bits 6-7 reserved.";
+CM_ SG_ 1798 NodeId "Matches the ID's low byte";
+CM_ SG_ 1798 PowerState "PWR's value is authoritative; other nodes send the state they are acting on";
+CM_ SG_ 1798 Uptime "Since boot; saturates at 0xFFFFFF";
+CM_ SG_ 1798 ActiveFaultCount "Saturates at 255";
+CM_ BO_ 1799 "CLUS. every 100 ms. Byte 1 bits 6-7 reserved.";
+CM_ SG_ 1799 NodeId "Matches the ID's low byte";
+CM_ SG_ 1799 PowerState "PWR's value is authoritative; other nodes send the state they are acting on";
+CM_ SG_ 1799 Uptime "Since boot; saturates at 0xFFFFFF";
+CM_ SG_ 1799 ActiveFaultCount "Saturates at 255";
+
+VAL_ 272 ShuntLinkStatus 0 "OK" 1 "no data from shunt" 2 "shunt reports a fault" 255 "unknown" ;
+VAL_ 288 CruiseState 0 "OFF" 1 "ARMED" 2 "ACTIVE" 3 "OVERRIDE" 4 "FAULT" 255 "UNKNOWN" ;
+VAL_ 288 FaultCode 0 "none" 1 "speed signal lost" 2 "speed jumped more than 10 mph in 100 ms" 3 "actuator not following target within 500 ms" 4 "CNSL heartbeat stale" 5 "ENG watchdog reset while ACTIVE" 255 "unknown" ;
+VAL_ 512 Head 0 "OFF" 1 "LOW" 2 "HIGH" 3 "invalid" ;
+VAL_ 512 FrontWiper 0 "PARK" 1 "INT" 2 "LOW" 3 "HIGH" 4 "MIST" 7 "invalid" ;
+VAL_ 512 RearWiper 0 "PARK" 1 "INT 1" 2 "INT 2" 3 "ON" 4 "MIST" 7 "invalid" ;
+VAL_ 512 FwdDome 0 "OFF" 1 "DOOR" 2 "ON" 3 "invalid" ;
+VAL_ 512 AftDome 0 "OFF" 1 "DOOR" 2 "ON" 3 "invalid" ;
+VAL_ 512 Intercooler 0 "OFF" 1 "LOW" 2 "HIGH" 3 "invalid" ;
+VAL_ 513 Lights 0 "BRT" 1 "DIM" 2 "TEST" 3 "invalid" ;
+VAL_ 528 SeatHeatLeft 0 "OFF" 1 "LO" 2 "MED" 3 "HI" ;
+VAL_ 528 SeatHeatRight 0 "OFF" 1 "LO" 2 "MED" 3 "HI" ;
+VAL_ 768 Ch1State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch2State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch3State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch4State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch5State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch6State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch7State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch8State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch9State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch10State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch11State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch12State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch13State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch14State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch15State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch16State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch17State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch18State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch19State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch20State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch21State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch22State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch23State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch24State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch25State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch26State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 768 Ch27State 0 "OFF" 1 "ON" 2 "AUTO-ON" 3 "FAULT" ;
+VAL_ 1024 Fan 0 "AUTO" 1 "LOW" 2 "MED" 3 "HIGH" ;
+VAL_ 1025 InternalMode 0 "Off" 1 "FanOnly" 2 "Auto" 3 "MaxCool" 4 "MaxHeat" 5 "Defrost" 7 "unknown" ;
+VAL_ 1280 RendererHealth 0 "starting" 1 "OK" 2 "degraded" 3 "stalled" 255 "unknown" ;
+VAL_ 1793 PowerState 0 "PARKED" 1 "IGNITION" 2 "RUNNING" 3 "CRANKING" ;
+VAL_ 1793 ResetReason 0 "power-on" 1 "brown-out" 2 "watchdog" 3 "panic" 4 "software request" 5 "external reset pin" 6 "deep-sleep wake" 15 "unknown" ;
+VAL_ 1794 PowerState 0 "PARKED" 1 "IGNITION" 2 "RUNNING" 3 "CRANKING" ;
+VAL_ 1794 ResetReason 0 "power-on" 1 "brown-out" 2 "watchdog" 3 "panic" 4 "software request" 5 "external reset pin" 6 "deep-sleep wake" 15 "unknown" ;
+VAL_ 1795 PowerState 0 "PARKED" 1 "IGNITION" 2 "RUNNING" 3 "CRANKING" ;
+VAL_ 1795 ResetReason 0 "power-on" 1 "brown-out" 2 "watchdog" 3 "panic" 4 "software request" 5 "external reset pin" 6 "deep-sleep wake" 15 "unknown" ;
+VAL_ 1796 PowerState 0 "PARKED" 1 "IGNITION" 2 "RUNNING" 3 "CRANKING" ;
+VAL_ 1796 ResetReason 0 "power-on" 1 "brown-out" 2 "watchdog" 3 "panic" 4 "software request" 5 "external reset pin" 6 "deep-sleep wake" 15 "unknown" ;
+VAL_ 1797 PowerState 0 "PARKED" 1 "IGNITION" 2 "RUNNING" 3 "CRANKING" ;
+VAL_ 1797 ResetReason 0 "power-on" 1 "brown-out" 2 "watchdog" 3 "panic" 4 "software request" 5 "external reset pin" 6 "deep-sleep wake" 15 "unknown" ;
+VAL_ 1798 PowerState 0 "PARKED" 1 "IGNITION" 2 "RUNNING" 3 "CRANKING" ;
+VAL_ 1798 ResetReason 0 "power-on" 1 "brown-out" 2 "watchdog" 3 "panic" 4 "software request" 5 "external reset pin" 6 "deep-sleep wake" 15 "unknown" ;
+VAL_ 1799 PowerState 0 "PARKED" 1 "IGNITION" 2 "RUNNING" 3 "CRANKING" ;
+VAL_ 1799 ResetReason 0 "power-on" 1 "brown-out" 2 "watchdog" 3 "panic" 4 "software request" 5 "external reset pin" 6 "deep-sleep wake" 15 "unknown" ;
