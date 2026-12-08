@@ -42,7 +42,7 @@ pub mod signal;
 #[cfg(test)]
 mod generate;
 
-pub use catalog::{AnyMessage, MESSAGES, decode};
+pub use catalog::{AnyMessage, MESSAGES, decode, message_def};
 pub use enums::*;
 pub use signal::{Mux, Signal};
 
@@ -139,6 +139,86 @@ impl MessageDef {
 
     pub const fn frame(&self) -> Frame {
         Frame::new(self.id, self.dlc)
+    }
+
+    /// How long after its last frame this message counts as stale, or
+    /// `None` for an on-change-only message, which has no rate to miss.
+    /// See [`freshness`].
+    pub const fn stale_after_ms(&self) -> Option<u32> {
+        freshness::stale_after_ms(self.id, self.period)
+    }
+}
+
+/// When a message is stale (spec, CAN message set, "Timeouts"): not seen for
+/// [`STALE_PERIODS`](freshness::STALE_PERIODS) of its periods, and never
+/// sooner than [`STALE_MIN_MS`](freshness::STALE_MIN_MS). HVAC_CMD is the
+/// exception at [`HVAC_CMD_STALE_MS`](freshness::HVAC_CMD_STALE_MS), per the
+/// HVAC brief. Consumers then use the safe state from the spec's Safety
+/// section.
+pub mod freshness {
+    use crate::{Period, ids};
+
+    pub const STALE_PERIODS: u32 = 5;
+    pub const STALE_MIN_MS: u32 = 500;
+    pub const HVAC_CMD_STALE_MS: u32 = 1_000;
+
+    /// The stale timeout for a message with this ID and period.
+    pub const fn stale_after_ms(id: u16, period: Period) -> Option<u32> {
+        let period_ms = match period {
+            Period::Every(ms) | Period::EveryAndOnChange(ms) => ms as u32,
+            Period::OnChange => return None,
+        };
+        if id == ids::HVAC_CMD {
+            return Some(HVAC_CMD_STALE_MS);
+        }
+        let t = STALE_PERIODS * period_ms;
+        Some(if t < STALE_MIN_MS { STALE_MIN_MS } else { t })
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use crate::{MESSAGES, ids, message_def};
+
+        fn stale(id: u16) -> Option<u32> {
+            message_def(id).and_then(|m| m.stale_after_ms())
+        }
+
+        #[test]
+        fn stale_after_five_periods() {
+            assert_eq!(stale(ids::ENG_SLOW), Some(1_000)); // 200 ms
+            assert_eq!(stale(ids::PWR_CURRENTS), Some(2_500)); // 500 ms
+            assert_eq!(stale(ids::DISP_TRIP), Some(5_000)); // 1 s
+        }
+
+        #[test]
+        fn stale_minimum_500_ms() {
+            assert_eq!(stale(ids::SPEED), Some(500)); // 20 ms
+            assert_eq!(stale(ids::ENG_FAST), Some(500)); // 50 ms
+            assert_eq!(stale(ids::BATTERY), Some(500)); // 100 ms
+            assert_eq!(stale(ids::HEARTBEAT_BASE + 2), Some(500));
+        }
+
+        #[test]
+        fn hvac_cmd_stale_after_1_s() {
+            assert_eq!(stale(ids::HVAC_CMD), Some(1_000));
+        }
+
+        #[test]
+        fn on_change_only_never_stale() {
+            assert_eq!(stale(ids::DISP_EVENTS), None);
+        }
+
+        #[test]
+        fn every_periodic_message_has_a_timeout() {
+            for m in MESSAGES {
+                assert_eq!(
+                    m.stale_after_ms().is_none(),
+                    m.id == ids::DISP_EVENTS,
+                    "{}",
+                    m.name
+                );
+            }
+        }
     }
 }
 

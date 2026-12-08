@@ -64,6 +64,11 @@ pub enum AnyMessage {
 }
 
 /// Decode a received frame by its 11-bit ID.
+/// The definition of the message with this ID, if there is one.
+pub fn message_def(id: u16) -> Option<&'static MessageDef> {
+    MESSAGES.iter().find(|m| m.id == id)
+}
+
 pub fn decode(id: u16, data: &[u8]) -> Result<AnyMessage, DecodeError> {
     use AnyMessage as M;
     Ok(match id {

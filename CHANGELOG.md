@@ -4,6 +4,15 @@ Any change to the wire format (an ID, DLC, field position, size, scale or
 enum value) bumps the minor version and updates the spec appendix in the
 same change.
 
+## 0.1.1 — 2026-12-08
+
+No wire-format change.
+
+- `MessageDef::stale_after_ms()` and the `freshness` module: the spec's
+  staleness rule (5 periods, minimum 500 ms; HVAC_CMD 1 s; on-change-only
+  messages never stale), so every node and can-sim judge it the same way.
+- `message_def(id)` looks up a message's definition by ID.
+
 ## 0.1.0 — 2026-12-07
 
 First release. Implements every message in the "CAN message byte layouts"

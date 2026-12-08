@@ -23,7 +23,7 @@ Pin a release tag, never a branch:
 
 ```toml
 [dependencies]
-athena-can = { git = "https://github.com/small-pants/athena_can", tag = "athena-can-v0.1.0" }
+athena-can = { git = "https://github.com/small-pants/athena_can", tag = "athena-can-v0.1.1" }
 ```
 
 To upgrade, change the tag deliberately and read [CHANGELOG.md](CHANGELOG.md).
@@ -41,7 +41,8 @@ a struct with `encode() -> Frame` and `decode(&[u8])`, and
 `athena_can::decode(id, data)` decodes any frame by ID. Fields that can be
 invalid (sensor fault or not available) are `Option`s. `events::EventCounter`
 and `events::WrappingTotal` implement the spec's rules for receiving event
-counters.
+counters, and `MessageDef::stale_after_ms()` (or the `freshness` module)
+gives the spec's stale timeout for each message.
 
 ```rust
 use athena_can::hvac::HvacCmd;
