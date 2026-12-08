@@ -17,6 +17,23 @@ layout, regenerate them:
 UPDATE_GENERATED=1 cargo test
 ```
 
+## Depending on it
+
+Pin a release tag, never a branch:
+
+```toml
+[dependencies]
+athena-can = { git = "https://github.com/small-pants/athena_can", tag = "athena-can-v0.1.0" }
+```
+
+To upgrade, change the tag deliberately and read [CHANGELOG.md](CHANGELOG.md).
+
+**Versioning rule:** any change to the wire format (an ID, DLC, field
+position, size, scale or enum value) bumps the minor version (0.1.0 →
+0.2.0), and the spec appendix must be updated in the same change. Changes
+that leave every frame's bytes identical bump the patch version. Releases are
+tagged `athena-can-vX.Y.Z`.
+
 ## Using it
 
 The crate is `no_std`, so firmware can depend on it directly. Each message is
@@ -40,6 +57,14 @@ Run on a PC:
 cargo test
 ```
 
-They round-trip every message, check every field's bit position against the
-spec, fail if two messages share an ID or two fields overlap, and check the
-generated files are current.
+`tests/golden.rs` checks a set of frames against bytes computed
+independently from the spec appendix. If it fails after a change, the code
+and the spec disagree: fix the code, not the expected bytes, unless the spec
+itself changed.
+
+The other tests round-trip every message, check every field's bit position
+against the spec, fail if two messages share an ID or two fields overlap, and
+check the generated files are current.
+
+CI also runs `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`
+and a `riscv32imac-unknown-none-elf` build to keep the crate `no_std`.
