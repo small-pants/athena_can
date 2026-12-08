@@ -264,8 +264,15 @@ wire_enum! {
 }
 
 impl Node {
-    pub const ALL: [Node; 7] =
-        [Node::Eng, Node::Pwr, Node::Ovhd, Node::Cnsl, Node::Disp, Node::Hvac, Node::Clus];
+    pub const ALL: [Node; 7] = [
+        Node::Eng,
+        Node::Pwr,
+        Node::Ovhd,
+        Node::Cnsl,
+        Node::Disp,
+        Node::Hvac,
+        Node::Clus,
+    ];
 
     pub const fn id(self) -> u8 {
         self.raw() as u8
@@ -322,10 +329,21 @@ mod tests {
 
     #[test]
     fn node_ids_match_spec() {
-        let ids: Vec<(u8, u16)> = Node::ALL.iter().map(|n| (n.id(), n.heartbeat_id())).collect();
+        let ids: Vec<(u8, u16)> = Node::ALL
+            .iter()
+            .map(|n| (n.id(), n.heartbeat_id()))
+            .collect();
         assert_eq!(
             ids,
-            [(1, 0x701), (2, 0x702), (3, 0x703), (4, 0x704), (5, 0x705), (6, 0x706), (7, 0x707)]
+            [
+                (1, 0x701),
+                (2, 0x702),
+                (3, 0x703),
+                (4, 0x704),
+                (5, 0x705),
+                (6, 0x706),
+                (7, 0x707)
+            ]
         );
     }
 }

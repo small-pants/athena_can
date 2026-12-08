@@ -7,18 +7,63 @@ use crate::{DecodeError, Frame, MessageDef, Mux, Period, Signal, ids};
 pub const CHANNELS: usize = 27;
 
 const CH_STATE_NAMES: [&str; CHANNELS] = [
-    "Ch1State", "Ch2State", "Ch3State", "Ch4State", "Ch5State", "Ch6State", "Ch7State", "Ch8State",
-    "Ch9State", "Ch10State", "Ch11State", "Ch12State", "Ch13State", "Ch14State", "Ch15State",
-    "Ch16State", "Ch17State", "Ch18State", "Ch19State", "Ch20State", "Ch21State", "Ch22State",
-    "Ch23State", "Ch24State", "Ch25State", "Ch26State", "Ch27State",
+    "Ch1State",
+    "Ch2State",
+    "Ch3State",
+    "Ch4State",
+    "Ch5State",
+    "Ch6State",
+    "Ch7State",
+    "Ch8State",
+    "Ch9State",
+    "Ch10State",
+    "Ch11State",
+    "Ch12State",
+    "Ch13State",
+    "Ch14State",
+    "Ch15State",
+    "Ch16State",
+    "Ch17State",
+    "Ch18State",
+    "Ch19State",
+    "Ch20State",
+    "Ch21State",
+    "Ch22State",
+    "Ch23State",
+    "Ch24State",
+    "Ch25State",
+    "Ch26State",
+    "Ch27State",
 ];
 
 const CH_CURRENT_NAMES: [&str; CHANNELS] = [
-    "Ch1Current", "Ch2Current", "Ch3Current", "Ch4Current", "Ch5Current", "Ch6Current",
-    "Ch7Current", "Ch8Current", "Ch9Current", "Ch10Current", "Ch11Current", "Ch12Current",
-    "Ch13Current", "Ch14Current", "Ch15Current", "Ch16Current", "Ch17Current", "Ch18Current",
-    "Ch19Current", "Ch20Current", "Ch21Current", "Ch22Current", "Ch23Current", "Ch24Current",
-    "Ch25Current", "Ch26Current", "Ch27Current",
+    "Ch1Current",
+    "Ch2Current",
+    "Ch3Current",
+    "Ch4Current",
+    "Ch5Current",
+    "Ch6Current",
+    "Ch7Current",
+    "Ch8Current",
+    "Ch9Current",
+    "Ch10Current",
+    "Ch11Current",
+    "Ch12Current",
+    "Ch13Current",
+    "Ch14Current",
+    "Ch15Current",
+    "Ch16Current",
+    "Ch17Current",
+    "Ch18Current",
+    "Ch19Current",
+    "Ch20Current",
+    "Ch21Current",
+    "Ch22Current",
+    "Ch23Current",
+    "Ch24Current",
+    "Ch25Current",
+    "Ch26Current",
+    "Ch27Current",
 ];
 
 // ---- 0x300 PWR_STATUS (100 ms, DLC 8) --------------------------------------
@@ -31,14 +76,17 @@ pub mod pwr_status {
         Signal::uint(CH_STATE_NAMES[n - 1], 2 * (n as u16 - 1), 2).with_values(ChannelState::VALUES)
     }
 
-    pub const SHORE_POWER: Signal = Signal::flag("ShorePowerConnected", 54).note("AC sensed at the inlet");
+    pub const SHORE_POWER: Signal =
+        Signal::flag("ShorePowerConnected", 54).note("AC sensed at the inlet");
     pub const BLOCK_HEATER: Signal = Signal::flag("BlockHeaterOn", 55);
-    pub const GLOW_ACTIVE: Signal = Signal::flag("GlowActive", 56).note("Factory glow indicator (C130 pin 3)");
+    pub const GLOW_ACTIVE: Signal =
+        Signal::flag("GlowActive", 56).note("Factory glow indicator (C130 pin 3)");
     pub const FRONT_WIPER_PARKED: Signal = Signal::flag("FrontWiperParked", 57);
     pub const REAR_WIPER_PARKED: Signal = Signal::flag("RearWiperParked", 58);
     pub const DRIVER_DOOR_LOCKED: Signal =
         Signal::flag("DriverDoorLocked", 59).note("From the actuator's position switch");
-    pub const ANY_DOOR_OPEN: Signal = Signal::flag("AnyDoorOpen", 60).note("Four doors and tailgate");
+    pub const ANY_DOOR_OPEN: Signal =
+        Signal::flag("AnyDoorOpen", 60).note("Four doors and tailgate");
     pub const LEFT_FLASHER: Signal = Signal::flag("LeftFlasherOn", 61);
     pub const RIGHT_FLASHER: Signal = Signal::flag("RightFlasherOn", 62);
 
@@ -219,9 +267,14 @@ impl PwrCurrents {
         }
         let mut currents_10ma = [None; 3];
         for (slot, value) in currents_10ma.iter_mut().enumerate() {
-            *value = current(3 * frame as usize + slot + 1).get_opt_u(data).map(|v| v as u16);
+            *value = current(3 * frame as usize + slot + 1)
+                .get_opt_u(data)
+                .map(|v| v as u16);
         }
-        Ok(Self { frame, currents_10ma })
+        Ok(Self {
+            frame,
+            currents_10ma,
+        })
     }
 }
 
@@ -275,7 +328,10 @@ mod tests {
     #[test]
     fn pwr_currents_round_trip_every_frame() {
         for frame in 0..pwr_currents::FRAMES {
-            let m = PwrCurrents { frame, currents_10ma: [Some(150), None, Some(frame as u16 * 100)] };
+            let m = PwrCurrents {
+                frame,
+                currents_10ma: [Some(150), None, Some(frame as u16 * 100)],
+            };
             let f = m.encode();
             assert_eq!((f.id, f.len), (0x301, 7));
             let [a0, a1] = 150u16.to_le_bytes();
@@ -288,6 +344,9 @@ mod tests {
 
     #[test]
     fn pwr_currents_rejects_unknown_mux() {
-        assert_eq!(PwrCurrents::decode(&[9, 0, 0, 0, 0, 0, 0]), Err(DecodeError::BadMux(9)));
+        assert_eq!(
+            PwrCurrents::decode(&[9, 0, 0, 0, 0, 0, 0]),
+            Err(DecodeError::BadMux(9))
+        );
     }
 }

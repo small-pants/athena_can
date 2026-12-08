@@ -3,7 +3,10 @@
 use crate::clus::{ClusAttitude, ClusStatus, clus_attitude, clus_status};
 use crate::cnsl::{CnslInputs, cnsl_inputs};
 use crate::disp::{DispEvents, DispTrip, disp_events, disp_trip};
-use crate::eng::{Battery, CruiseStatus, EngFast, EngSlow, Speed, battery, cruise_status, eng_fast, eng_slow, speed};
+use crate::eng::{
+    Battery, CruiseStatus, EngFast, EngSlow, Speed, battery, cruise_status, eng_fast, eng_slow,
+    speed,
+};
 use crate::enums::Node;
 use crate::heartbeat::{self, Heartbeat};
 use crate::hvac::{HvacCmd, HvacStatus, hvac_cmd, hvac_status};
@@ -111,7 +114,13 @@ mod tests {
         for m in MESSAGES {
             for s in m.signals {
                 let end = s.start as usize + s.len as usize;
-                assert!(end <= m.dlc * 8, "{}.{} ends at bit {end}, DLC {}", m.name, s.name, m.dlc);
+                assert!(
+                    end <= m.dlc * 8,
+                    "{}.{} ends at bit {end}, DLC {}",
+                    m.name,
+                    s.name,
+                    m.dlc
+                );
             }
         }
     }
@@ -129,10 +138,9 @@ mod tests {
                         Mux::Muxed(v) => Some(v),
                         _ => None,
                     };
-                    if let Some(other) = used
-                        .iter()
-                        .find(|(g, b, _)| *b == bit && (g.is_none() || group.is_none() || *g == group))
-                    {
+                    if let Some(other) = used.iter().find(|(g, b, _)| {
+                        *b == bit && (g.is_none() || group.is_none() || *g == group)
+                    }) {
                         panic!("{}: {} overlaps {} at bit {bit}", m.name, s.name, other.2);
                     }
                     used.push((group, bit, s.name));
@@ -147,16 +155,27 @@ mod tests {
             let mut names: Vec<&str> = m.signals.iter().map(|s| s.name).collect();
             names.sort_unstable();
             names.dedup();
-            assert_eq!(names.len(), m.signals.len(), "{} has a duplicate signal name", m.name);
+            assert_eq!(
+                names.len(),
+                m.signals.len(),
+                "{} has a duplicate signal name",
+                m.name
+            );
         }
     }
 
     #[test]
     fn decode_dispatches_by_id() {
         assert!(matches!(decode(0x400, &[0; 4]), Ok(AnyMessage::HvacCmd(_))));
-        assert!(matches!(decode(0x706, &[6, 0, 0, 0, 0, 0, 0, 0]), Ok(AnyMessage::Heartbeat(_))));
+        assert!(matches!(
+            decode(0x706, &[6, 0, 0, 0, 0, 0, 0, 0]),
+            Ok(AnyMessage::Heartbeat(_))
+        ));
         assert_eq!(decode(0x123, &[0; 8]), Err(DecodeError::UnknownId(0x123)));
-        assert!(matches!(decode(0x110, &[0; 3]), Err(DecodeError::TooShort { .. })));
+        assert!(matches!(
+            decode(0x110, &[0; 3]),
+            Err(DecodeError::TooShort { .. })
+        ));
     }
 
     #[test]
@@ -165,7 +184,8 @@ mod tests {
         // multiplexed ones), and must encode back to the same bytes.
         for m in MESSAGES {
             let zeros = [0u8; 8];
-            let decoded = decode(m.id, &zeros[..m.dlc]).unwrap_or_else(|e| panic!("{}: {e:?}", m.name));
+            let decoded =
+                decode(m.id, &zeros[..m.dlc]).unwrap_or_else(|e| panic!("{}: {e:?}", m.name));
             let frame = match decoded {
                 AnyMessage::EngFast(x) => x.encode(),
                 AnyMessage::EngSlow(x) => x.encode(),

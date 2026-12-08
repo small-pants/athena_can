@@ -28,7 +28,9 @@ pub mod hvac_cmd {
         sender: "OVHD",
         period: Period::EveryAndOnChange(100),
         dlc: 4,
-        signals: &[SET_TEMP, OFF, AUTO, AC, RECIRC, DEFROST, UPPER, LOWER, FAN, SEQUENCE],
+        signals: &[
+            SET_TEMP, OFF, AUTO, AC, RECIRC, DEFROST, UPPER, LOWER, FAN, SEQUENCE,
+        ],
         comment: "All flags are the driver's selected states, not presses: OVHD toggles them and \
                   sends the result. Byte 2 bit 7 and byte 3 bits 2-3 reserved.",
     };
@@ -91,7 +93,9 @@ impl HvacCmd {
 pub mod hvac_status {
     use super::*;
 
-    pub const CABIN_TEMP: Signal = Signal::int("CabinTemperature", 0, 16).scaled(0.01, 0.0, "degC").with_invalid();
+    pub const CABIN_TEMP: Signal = Signal::int("CabinTemperature", 0, 16)
+        .scaled(0.01, 0.0, "degC")
+        .with_invalid();
     pub const OFF: Signal = Signal::flag("OffApplied", 16);
     pub const AUTO: Signal = Signal::flag("AutoApplied", 17);
     pub const AC: Signal = Signal::flag("ACApplied", 18);
@@ -101,9 +105,10 @@ pub mod hvac_status {
     pub const LOWER: Signal = Signal::flag("LowerApplied", 22);
     pub const COMPRESSOR: Signal =
         Signal::flag("CompressorRunning", 23).note("Drives the A/C COMP annunciator");
-    pub const BLOWER_DUTY: Signal = Signal::uint("BlowerDuty", 24, 8).note("0-255 as actually applied");
-    pub const AUX_FAN_REQUEST: Signal =
-        Signal::flag("AuxFanRequest", 32).note("1 while the compressor is on; PWR runs the fan in AUTO");
+    pub const BLOWER_DUTY: Signal =
+        Signal::uint("BlowerDuty", 24, 8).note("0-255 as actually applied");
+    pub const AUX_FAN_REQUEST: Signal = Signal::flag("AuxFanRequest", 32)
+        .note("1 while the compressor is on; PWR runs the fan in AUTO");
     pub const CMD_STALE: Signal =
         Signal::flag("CommandStaleHolding", 33).note("HVAC_CMD stale, last settings held");
     pub const SAFE_DEFAULT: Signal = Signal::flag("SafeDefaultActive", 34)
@@ -118,8 +123,9 @@ pub mod hvac_status {
     pub const FAULT_EVAP_SENSOR: Signal = Signal::flag("FaultEvaporatorTempSensor", 44);
     pub const FAULT_SERVO_DRIVER: Signal = Signal::flag("FaultServoDriver", 45).note("PCA9685");
     pub const FAULT_ADC: Signal = Signal::flag("FaultADC", 46).note("ADS1115");
-    pub const EVAP_TEMP: Signal =
-        Signal::int("EvaporatorTemperature", 48, 16).scaled(0.01, 0.0, "degC").with_invalid();
+    pub const EVAP_TEMP: Signal = Signal::int("EvaporatorTemperature", 48, 16)
+        .scaled(0.01, 0.0, "degC")
+        .with_invalid();
 
     pub const DEF: MessageDef = MessageDef {
         id: ids::HVAC_STATUS,
@@ -264,7 +270,15 @@ mod tests {
 
     #[test]
     fn hvac_cmd_round_trip_and_bits() {
-        let m = HvacCmd { set_temp_cc: 2150, auto: true, ac: true, lower: true, fan: Fan::Med, sequence: 9, ..cmd() };
+        let m = HvacCmd {
+            set_temp_cc: 2150,
+            auto: true,
+            ac: true,
+            lower: true,
+            fan: Fan::Med,
+            sequence: 9,
+            ..cmd()
+        };
         let f = m.encode();
         assert_eq!((f.id, f.len), (0x400, 4));
         assert_eq!(f.bytes(), &[0x66, 0x08, 0b0100_0110, 0x92]);
@@ -292,7 +306,13 @@ mod tests {
     #[test]
     fn hvac_cmd_ignores_reserved_bits() {
         let m = HvacCmd::decode(&[0, 0, 0x80, 0b0000_1101]).unwrap();
-        assert_eq!(m, HvacCmd { fan: Fan::Low, ..cmd() });
+        assert_eq!(
+            m,
+            HvacCmd {
+                fan: Fan::Low,
+                ..cmd()
+            }
+        );
     }
 
     fn status() -> HvacStatus {
@@ -309,20 +329,39 @@ mod tests {
             aux_fan_request: true,
             safe_default_active: true,
             mode: HvacMode::MaxCool,
-            faults: HvacFaults { evap_sensor: true, ..HvacFaults::default() },
+            faults: HvacFaults {
+                evap_sensor: true,
+                ..HvacFaults::default()
+            },
             evap_temp_cc: Some(-500),
             ..status()
         };
         let f = m.encode();
         assert_eq!((f.id, f.len), (0x401, 8));
         let [e0, e1] = (-500i16).to_le_bytes();
-        assert_eq!(f.bytes(), &[0x29, 0x09, 0b1000_0100, 170, 0b0011_0101, 0b0001_0000, e0, e1]);
+        assert_eq!(
+            f.bytes(),
+            &[
+                0x29,
+                0x09,
+                0b1000_0100,
+                170,
+                0b0011_0101,
+                0b0001_0000,
+                e0,
+                e1
+            ]
+        );
         assert_eq!(HvacStatus::decode(f.bytes()), Ok(m));
     }
 
     #[test]
     fn hvac_status_invalid_temperatures() {
-        let m = HvacStatus { cabin_temp_cc: None, evap_temp_cc: None, ..status() };
+        let m = HvacStatus {
+            cabin_temp_cc: None,
+            evap_temp_cc: None,
+            ..status()
+        };
         let f = m.encode();
         assert_eq!(&f.bytes()[0..2], &[0xFF, 0x7F]);
         assert_eq!(&f.bytes()[6..8], &[0xFF, 0x7F]);
@@ -341,7 +380,11 @@ mod tests {
             (|x| x.adc = true, 46),
         ];
         for (set, bit) in cases {
-            let mut m = HvacStatus { cabin_temp_cc: Some(0), evap_temp_cc: Some(0), ..status() };
+            let mut m = HvacStatus {
+                cabin_temp_cc: Some(0),
+                evap_temp_cc: Some(0),
+                ..status()
+            };
             set(&mut m.faults);
             assert_only(m.encode().bytes(), &[(bit, 1, 1)]);
         }
@@ -350,7 +393,12 @@ mod tests {
     #[test]
     fn hvac_status_mode_codes() {
         for &(raw, _) in HvacMode::VALUES {
-            let m = HvacStatus { cabin_temp_cc: Some(0), evap_temp_cc: Some(0), mode: HvacMode::from_raw(raw), ..status() };
+            let m = HvacStatus {
+                cabin_temp_cc: Some(0),
+                evap_temp_cc: Some(0),
+                mode: HvacMode::from_raw(raw),
+                ..status()
+            };
             assert_eq!(m.encode().bytes()[4], (raw as u8) << 4);
         }
     }

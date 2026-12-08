@@ -23,6 +23,8 @@
 //! `no_std`, so firmware can use it; tests run on the host with `cargo test`.
 
 #![cfg_attr(not(test), no_std)]
+// Tests use tables of `fn(&mut T)` setters, which clippy finds complex.
+#![cfg_attr(test, allow(clippy::type_complexity))]
 
 pub mod catalog;
 pub mod clus;
@@ -77,7 +79,11 @@ pub struct Frame {
 impl Frame {
     /// An all-zero frame of the message's DLC (reserved bits stay 0).
     pub const fn new(id: u16, dlc: usize) -> Self {
-        Self { id, len: dlc, data: [0; 8] }
+        Self {
+            id,
+            len: dlc,
+            data: [0; 8],
+        }
     }
 
     pub fn bytes(&self) -> &[u8] {
@@ -122,7 +128,10 @@ impl MessageDef {
     /// Reject frames shorter than the DLC; longer ones are fine.
     pub fn check_len(&self, data: &[u8]) -> Result<(), DecodeError> {
         if data.len() < self.dlc {
-            Err(DecodeError::TooShort { expected: self.dlc, got: data.len() })
+            Err(DecodeError::TooShort {
+                expected: self.dlc,
+                got: data.len(),
+            })
         } else {
             Ok(())
         }

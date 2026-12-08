@@ -13,9 +13,11 @@ pub mod clus_status {
     pub const SHUTDOWN_DONE: Signal =
         Signal::flag("ShutdownDone", 1).note("Safe for PWR to cut channel 27");
     pub const NIGHT_PALETTE: Signal = Signal::flag("NightPaletteActive", 2);
-    pub const RENDERER_HEALTH: Signal = Signal::uint("RendererHealth", 8, 8).with_values(RendererHealth::VALUES);
-    pub const FRAME_RATE: Signal =
-        Signal::uint("FrameRate", 16, 8).scaled(1.0, 0.0, "fps").note("Over the last second");
+    pub const RENDERER_HEALTH: Signal =
+        Signal::uint("RendererHealth", 8, 8).with_values(RendererHealth::VALUES);
+    pub const FRAME_RATE: Signal = Signal::uint("FrameRate", 16, 8)
+        .scaled(1.0, 0.0, "fps")
+        .note("Over the last second");
 
     pub const DEF: MessageDef = MessageDef {
         id: ids::CLUS_STATUS,
@@ -23,7 +25,13 @@ pub mod clus_status {
         sender: "CLUS",
         period: Period::Every(200),
         dlc: 3,
-        signals: &[SHUTDOWN_REQUESTED, SHUTDOWN_DONE, NIGHT_PALETTE, RENDERER_HEALTH, FRAME_RATE],
+        signals: &[
+            SHUTDOWN_REQUESTED,
+            SHUTDOWN_DONE,
+            NIGHT_PALETTE,
+            RENDERER_HEALTH,
+            FRAME_RATE,
+        ],
         comment: "Byte 0 bits 3-7 reserved.",
     };
 }
@@ -145,14 +153,22 @@ mod tests {
 
     #[test]
     fn clus_attitude_round_trip_and_bits() {
-        let m = ClusAttitude { road_grade_cpct: Some(-350), body_roll_cdeg: Some(125), heading_cdeg: Some(27_000) };
+        let m = ClusAttitude {
+            road_grade_cpct: Some(-350),
+            body_roll_cdeg: Some(125),
+            heading_cdeg: Some(27_000),
+        };
         let f = m.encode();
         assert_eq!((f.id, f.len), (0x501, 6));
         let [g0, g1] = (-350i16).to_le_bytes();
         assert_eq!(f.bytes(), &[g0, g1, 125, 0, 0x78, 0x69]);
         assert_eq!(ClusAttitude::decode(f.bytes()), Ok(m));
 
-        let m = ClusAttitude { road_grade_cpct: None, body_roll_cdeg: None, heading_cdeg: None };
+        let m = ClusAttitude {
+            road_grade_cpct: None,
+            body_roll_cdeg: None,
+            heading_cdeg: None,
+        };
         assert_eq!(m.encode().bytes(), &[0xFF, 0x7F, 0xFF, 0x7F, 0xFF, 0xFF]);
     }
 }

@@ -59,7 +59,10 @@ impl Signal {
 
     /// A signed field with factor 1.
     pub const fn int(name: &'static str, start: u16, len: u8) -> Self {
-        Self { signed: true, ..Self::uint(name, start, len) }
+        Self {
+            signed: true,
+            ..Self::uint(name, start, len)
+        }
     }
 
     /// A one-bit flag.
@@ -68,11 +71,19 @@ impl Signal {
     }
 
     pub const fn scaled(self, factor: f64, offset: f64, unit: &'static str) -> Self {
-        Self { factor, offset, unit, ..self }
+        Self {
+            factor,
+            offset,
+            unit,
+            ..self
+        }
     }
 
     pub const fn with_invalid(self) -> Self {
-        Self { invalid: true, ..self }
+        Self {
+            invalid: true,
+            ..self
+        }
     }
 
     pub const fn muxed(self, mux: Mux) -> Self {
@@ -89,13 +100,21 @@ impl Signal {
 
     /// Largest raw value the field can hold.
     pub const fn raw_max(&self) -> u64 {
-        if self.len >= 64 { u64::MAX } else { (1u64 << self.len) - 1 }
+        if self.len >= 64 {
+            u64::MAX
+        } else {
+            (1u64 << self.len) - 1
+        }
     }
 
     /// The raw value meaning invalid: all ones, or for a signed field the
     /// largest positive value (0x7FFF for 16 bits).
     pub const fn invalid_raw(&self) -> u64 {
-        if self.signed { (1u64 << (self.len - 1)) - 1 } else { self.raw_max() }
+        if self.signed {
+            (1u64 << (self.len - 1)) - 1
+        } else {
+            self.raw_max()
+        }
     }
 
     // ---- Raw access ----
@@ -115,7 +134,11 @@ impl Signal {
             let bit = self.start + i;
             let byte = &mut data[(bit / 8) as usize];
             let mask = 1u8 << (bit % 8);
-            if (raw >> i) & 1 == 1 { *byte |= mask } else { *byte &= !mask }
+            if (raw >> i) & 1 == 1 {
+                *byte |= mask
+            } else {
+                *byte &= !mask
+            }
         }
     }
 
@@ -141,7 +164,11 @@ impl Signal {
 
     /// Saturates to the field's range, never producing the invalid marker.
     pub fn put_u(&self, data: &mut [u8], value: u64) {
-        let max = if self.invalid { self.invalid_raw() - 1 } else { self.raw_max() };
+        let max = if self.invalid {
+            self.invalid_raw() - 1
+        } else {
+            self.raw_max()
+        };
         self.put_raw(data, value.min(max));
     }
 

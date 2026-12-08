@@ -1,3 +1,4 @@
 [toolchain]
-channel = "stable"
-targets = ["riscv32imac-unknown-none-elf"]
+channel    = "stable"
+components = ["rustfmt", "clippy"]
+targets    = ["riscv32imac-unknown-none-elf"]

@@ -15,13 +15,18 @@ pub mod eng_fast {
         .scaled(0.1, 0.0, "kPa")
         .with_invalid()
         .note("Gauge pressure; negative = vacuum");
-    pub const INTAKE_AIR_TEMP: Signal =
-        Signal::uint("IntakeAirTemp", 16, 12).scaled(0.1, -50.0, "degC").with_invalid();
-    pub const COOLANT_TEMP: Signal =
-        Signal::uint("CoolantTemp", 28, 12).scaled(0.1, -50.0, "degC").with_invalid();
-    pub const EGT: Signal = Signal::uint("EGT", 40, 11).scaled(1.0, 0.0, "degC").with_invalid();
-    pub const ENGINE_SPEED: Signal =
-        Signal::uint("EngineSpeed", 51, 13).scaled(1.0, 0.0, "rpm").with_invalid();
+    pub const INTAKE_AIR_TEMP: Signal = Signal::uint("IntakeAirTemp", 16, 12)
+        .scaled(0.1, -50.0, "degC")
+        .with_invalid();
+    pub const COOLANT_TEMP: Signal = Signal::uint("CoolantTemp", 28, 12)
+        .scaled(0.1, -50.0, "degC")
+        .with_invalid();
+    pub const EGT: Signal = Signal::uint("EGT", 40, 11)
+        .scaled(1.0, 0.0, "degC")
+        .with_invalid();
+    pub const ENGINE_SPEED: Signal = Signal::uint("EngineSpeed", 51, 13)
+        .scaled(1.0, 0.0, "rpm")
+        .with_invalid();
 
     pub const DEF: MessageDef = MessageDef {
         id: ids::ENG_FAST,
@@ -65,8 +70,12 @@ impl EngFast {
         DEF.check_len(data)?;
         Ok(Self {
             boost_dkpa: BOOST.get_opt_i(data).map(|v| v as i16),
-            intake_air_temp_dc: INTAKE_AIR_TEMP.get_opt_offset(data, TEMP_OFFSET_DC).map(|v| v as i16),
-            coolant_temp_dc: COOLANT_TEMP.get_opt_offset(data, TEMP_OFFSET_DC).map(|v| v as i16),
+            intake_air_temp_dc: INTAKE_AIR_TEMP
+                .get_opt_offset(data, TEMP_OFFSET_DC)
+                .map(|v| v as i16),
+            coolant_temp_dc: COOLANT_TEMP
+                .get_opt_offset(data, TEMP_OFFSET_DC)
+                .map(|v| v as i16),
             egt_c: EGT.get_opt_u(data).map(|v| v as u16),
             engine_rpm: ENGINE_SPEED.get_opt_u(data).map(|v| v as u16),
         })
@@ -78,10 +87,12 @@ impl EngFast {
 pub mod eng_slow {
     use super::*;
 
-    pub const IC_WATER_TEMP: Signal =
-        Signal::uint("IntercoolerWaterTemp", 0, 12).scaled(0.1, -50.0, "degC").with_invalid();
-    pub const OUTSIDE_AIR_TEMP: Signal =
-        Signal::uint("OutsideAirTemp", 12, 12).scaled(0.1, -50.0, "degC").with_invalid();
+    pub const IC_WATER_TEMP: Signal = Signal::uint("IntercoolerWaterTemp", 0, 12)
+        .scaled(0.1, -50.0, "degC")
+        .with_invalid();
+    pub const OUTSIDE_AIR_TEMP: Signal = Signal::uint("OutsideAirTemp", 12, 12)
+        .scaled(0.1, -50.0, "degC")
+        .with_invalid();
     pub const FUEL_LEVEL: Signal = Signal::uint("FuelLevel", 24, 10)
         .scaled(0.1, 0.0, "%")
         .with_invalid()
@@ -161,7 +172,11 @@ impl EngSlow {
         use eng_slow::*;
         let mut f = DEF.frame();
         let d = &mut f.data;
-        IC_WATER_TEMP.put_opt_offset(d, self.intercooler_water_temp_dc.map(i64::from), TEMP_OFFSET_DC);
+        IC_WATER_TEMP.put_opt_offset(
+            d,
+            self.intercooler_water_temp_dc.map(i64::from),
+            TEMP_OFFSET_DC,
+        );
         OUTSIDE_AIR_TEMP.put_opt_offset(d, self.outside_air_temp_dc.map(i64::from), TEMP_OFFSET_DC);
         FUEL_LEVEL.put_opt_u(d, self.fuel_level_dpct.map(u64::from));
         FUEL_SENDER_RAW.put_opt_u(d, self.fuel_sender_raw.map(u64::from));
@@ -183,8 +198,12 @@ impl EngSlow {
         use eng_slow::*;
         DEF.check_len(data)?;
         Ok(Self {
-            intercooler_water_temp_dc: IC_WATER_TEMP.get_opt_offset(data, TEMP_OFFSET_DC).map(|v| v as i16),
-            outside_air_temp_dc: OUTSIDE_AIR_TEMP.get_opt_offset(data, TEMP_OFFSET_DC).map(|v| v as i16),
+            intercooler_water_temp_dc: IC_WATER_TEMP
+                .get_opt_offset(data, TEMP_OFFSET_DC)
+                .map(|v| v as i16),
+            outside_air_temp_dc: OUTSIDE_AIR_TEMP
+                .get_opt_offset(data, TEMP_OFFSET_DC)
+                .map(|v| v as i16),
             fuel_level_dpct: FUEL_LEVEL.get_opt_u(data).map(|v| v as u16),
             fuel_sender_raw: FUEL_SENDER_RAW.get_opt_u(data).map(|v| v as u16),
             aux_fuel_low_pressure: AUX_FUEL_LOW_PRESSURE.get_flag(data),
@@ -259,14 +278,19 @@ impl Speed {
 pub mod battery {
     use super::*;
 
-    pub const VOLTAGE: Signal = Signal::uint("BatteryVoltage", 0, 16).scaled(0.001, 0.0, "V").with_invalid();
+    pub const VOLTAGE: Signal = Signal::uint("BatteryVoltage", 0, 16)
+        .scaled(0.001, 0.0, "V")
+        .with_invalid();
     pub const CURRENT: Signal = Signal::int("BatteryCurrent", 16, 16)
         .scaled(0.1, 0.0, "A")
         .with_invalid()
         .note("Positive = charging");
-    pub const STATE_OF_CHARGE: Signal =
-        Signal::uint("StateOfCharge", 32, 16).scaled(0.1, 0.0, "%").with_invalid().note("0-1000");
-    pub const SHUNT_LINK: Signal = Signal::uint("ShuntLinkStatus", 48, 8).with_values(ShuntLink::VALUES);
+    pub const STATE_OF_CHARGE: Signal = Signal::uint("StateOfCharge", 32, 16)
+        .scaled(0.1, 0.0, "%")
+        .with_invalid()
+        .note("0-1000");
+    pub const SHUNT_LINK: Signal =
+        Signal::uint("ShuntLinkStatus", 48, 8).with_values(ShuntLink::VALUES);
 
     pub const DEF: MessageDef = MessageDef {
         id: ids::BATTERY,
@@ -320,11 +344,14 @@ pub mod cruise_status {
     use super::*;
 
     pub const STATE: Signal = Signal::uint("CruiseState", 0, 8).with_values(CruiseState::VALUES);
-    pub const SET_SPEED: Signal =
-        Signal::uint("SetSpeed", 8, 8).scaled(1.0, 0.0, "mph").note("0 = none stored; shown on SPD");
-    pub const RESUMABLE: Signal = Signal::flag("ResumableSpeedStored", 16).note("Drives the RES lamp");
-    pub const CANCEL_COUNTER: Signal = Signal::uint("CancelCounter", 20, 4)
-        .note("Event counter: +1 on every cancel, including brake; CNSL flashes CNCL once per step");
+    pub const SET_SPEED: Signal = Signal::uint("SetSpeed", 8, 8)
+        .scaled(1.0, 0.0, "mph")
+        .note("0 = none stored; shown on SPD");
+    pub const RESUMABLE: Signal =
+        Signal::flag("ResumableSpeedStored", 16).note("Drives the RES lamp");
+    pub const CANCEL_COUNTER: Signal = Signal::uint("CancelCounter", 20, 4).note(
+        "Event counter: +1 on every cancel, including brake; CNSL flashes CNCL once per step",
+    );
     pub const FAULT_CODE: Signal = Signal::uint("FaultCode", 24, 8)
         .with_values(CruiseFault::VALUES)
         .note("Holds the last fault until ARM is cycled");
@@ -386,8 +413,8 @@ mod tests {
     fn eng_fast_round_trip_and_bits() {
         let m = EngFast {
             boost_dkpa: Some(-123),
-            intake_air_temp_dc: Some(355),  // 35.5 °C -> raw 855
-            coolant_temp_dc: Some(-500),    // -50.0 °C -> raw 0
+            intake_air_temp_dc: Some(355), // 35.5 °C -> raw 855
+            coolant_temp_dc: Some(-500),   // -50.0 °C -> raw 0
             egt_c: Some(650),
             engine_rpm: Some(4200),
         };
@@ -395,27 +422,60 @@ mod tests {
         assert_eq!((f.id, f.len), (0x100, 8));
         assert_only(
             f.bytes(),
-            &[(0, 16, (-123i16) as u16 as u64), (16, 12, 855), (28, 12, 0), (40, 11, 650), (51, 13, 4200)],
+            &[
+                (0, 16, (-123i16) as u16 as u64),
+                (16, 12, 855),
+                (28, 12, 0),
+                (40, 11, 650),
+                (51, 13, 4200),
+            ],
         );
         assert_eq!(EngFast::decode(f.bytes()), Ok(m));
     }
 
     #[test]
     fn eng_fast_invalid_fields() {
-        let m = EngFast { boost_dkpa: None, intake_air_temp_dc: None, coolant_temp_dc: None, egt_c: None, engine_rpm: None };
+        let m = EngFast {
+            boost_dkpa: None,
+            intake_air_temp_dc: None,
+            coolant_temp_dc: None,
+            egt_c: None,
+            engine_rpm: None,
+        };
         let f = m.encode();
-        assert_only(f.bytes(), &[(0, 16, 0x7FFF), (16, 12, 0xFFF), (28, 12, 0xFFF), (40, 11, 0x7FF), (51, 13, 0x1FFF)]);
+        assert_only(
+            f.bytes(),
+            &[
+                (0, 16, 0x7FFF),
+                (16, 12, 0xFFF),
+                (28, 12, 0xFFF),
+                (40, 11, 0x7FF),
+                (51, 13, 0x1FFF),
+            ],
+        );
         assert_eq!(EngFast::decode(f.bytes()), Ok(m));
     }
 
     #[test]
     fn eng_fast_temperature_range_ends() {
         // Top of range is 359.4 °C (raw 0xFFE); anything above saturates there.
-        let m = EngFast { coolant_temp_dc: Some(5000), ..EngFast::decode(&[0; 8]).unwrap() };
-        assert_eq!(EngFast::decode(m.encode().bytes()).unwrap().coolant_temp_dc, Some(3594));
+        let m = EngFast {
+            coolant_temp_dc: Some(5000),
+            ..EngFast::decode(&[0; 8]).unwrap()
+        };
+        assert_eq!(
+            EngFast::decode(m.encode().bytes()).unwrap().coolant_temp_dc,
+            Some(3594)
+        );
         // Below -50 °C saturates at -50 °C.
-        let m = EngFast { coolant_temp_dc: Some(-900), ..m };
-        assert_eq!(EngFast::decode(m.encode().bytes()).unwrap().coolant_temp_dc, Some(-500));
+        let m = EngFast {
+            coolant_temp_dc: Some(-900),
+            ..m
+        };
+        assert_eq!(
+            EngFast::decode(m.encode().bytes()).unwrap().coolant_temp_dc,
+            Some(-500)
+        );
     }
 
     #[test]
@@ -426,13 +486,25 @@ mod tests {
             fuel_level_dpct: Some(625),
             fuel_sender_raw: Some(2048),
             aux_fuel_low_pressure: true,
-            faults: EngFaults { egt: true, engine_speed: true, ..EngFaults::default() },
+            faults: EngFaults {
+                egt: true,
+                engine_speed: true,
+                ..EngFaults::default()
+            },
         };
         let f = m.encode();
         assert_eq!((f.id, f.len), (0x101, 8));
         assert_only(
             f.bytes(),
-            &[(0, 12, 750), (12, 12, 380), (24, 10, 625), (34, 12, 2048), (46, 1, 1), (49, 1, 1), (55, 1, 1)],
+            &[
+                (0, 12, 750),
+                (12, 12, 380),
+                (24, 10, 625),
+                (34, 12, 2048),
+                (46, 1, 1),
+                (49, 1, 1),
+                (55, 1, 1),
+            ],
         );
         assert_eq!(EngSlow::decode(f.bytes()), Ok(m));
     }
@@ -460,12 +532,18 @@ mod tests {
 
     #[test]
     fn speed_round_trip_and_bits() {
-        let m = Speed { vehicle_speed_ckmh: Some(10_000), pulse_total: 0xDEAD_BEEF };
+        let m = Speed {
+            vehicle_speed_ckmh: Some(10_000),
+            pulse_total: 0xDEAD_BEEF,
+        };
         let f = m.encode();
         assert_eq!((f.id, f.len), (0x102, 6));
         assert_eq!(f.bytes(), &[0x10, 0x27, 0xEF, 0xBE, 0xAD, 0xDE]);
         assert_eq!(Speed::decode(f.bytes()), Ok(m));
-        let m = Speed { vehicle_speed_ckmh: None, pulse_total: 0 };
+        let m = Speed {
+            vehicle_speed_ckmh: None,
+            pulse_total: 0,
+        };
         assert_eq!(&m.encode().bytes()[0..2], &[0xFF, 0xFF]);
     }
 
@@ -482,7 +560,12 @@ mod tests {
         let [c0, c1] = (-305i16).to_le_bytes();
         assert_eq!(f.bytes(), &[0xE8, 0x35, c0, c1, 0x6B, 0x03, 1]);
         assert_eq!(Battery::decode(f.bytes()), Ok(m));
-        let m = Battery { voltage_mv: None, current_da: None, state_of_charge_dpct: None, shunt_link: ShuntLink::Ok };
+        let m = Battery {
+            voltage_mv: None,
+            current_da: None,
+            state_of_charge_dpct: None,
+            shunt_link: ShuntLink::Ok,
+        };
         assert_eq!(m.encode().bytes(), &[0xFF, 0xFF, 0xFF, 0x7F, 0xFF, 0xFF, 0]);
     }
 
@@ -503,7 +586,13 @@ mod tests {
 
     #[test]
     fn short_frames_are_rejected() {
-        assert_eq!(Battery::decode(&[0; 6]), Err(DecodeError::TooShort { expected: 7, got: 6 }));
+        assert_eq!(
+            Battery::decode(&[0; 6]),
+            Err(DecodeError::TooShort {
+                expected: 7,
+                got: 6
+            })
+        );
         assert!(EngFast::decode(&[0; 7]).is_err());
     }
 }

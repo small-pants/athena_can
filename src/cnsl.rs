@@ -11,13 +11,17 @@ pub mod cnsl_inputs {
     pub const AT_ARM: Signal = Signal::flag("ATArm", 0).note("1 ARM");
     pub const REAR_LOCK: Signal = Signal::flag("RearLock", 1).note("Sensed. 1 LOCK");
     pub const BATTERY_KEY: Signal = Signal::flag("BatteryKey", 2).note("Sensed. 1 ON");
-    pub const SEAT_HEAT_LEFT: Signal = Signal::uint("SeatHeatLeft", 4, 2).with_values(SeatHeat::VALUES);
-    pub const SEAT_HEAT_RIGHT: Signal = Signal::uint("SeatHeatRight", 6, 2).with_values(SeatHeat::VALUES);
+    pub const SEAT_HEAT_LEFT: Signal =
+        Signal::uint("SeatHeatLeft", 4, 2).with_values(SeatHeat::VALUES);
+    pub const SEAT_HEAT_RIGHT: Signal =
+        Signal::uint("SeatHeatRight", 6, 2).with_values(SeatHeat::VALUES);
     pub const SET_COUNTER: Signal = Signal::uint("SetPressCounter", 8, 4).note("Event counter");
     pub const RES_COUNTER: Signal = Signal::uint("ResPressCounter", 12, 4).note("Event counter");
     pub const CNCL_COUNTER: Signal = Signal::uint("CnclPressCounter", 16, 4).note("Event counter");
-    pub const LOCK_COUNTER: Signal = Signal::uint("DoorsLockPressCounter", 20, 4).note("Event counter");
-    pub const UNLOCK_COUNTER: Signal = Signal::uint("DoorsUnlockPressCounter", 24, 4).note("Event counter");
+    pub const LOCK_COUNTER: Signal =
+        Signal::uint("DoorsLockPressCounter", 20, 4).note("Event counter");
+    pub const UNLOCK_COUNTER: Signal =
+        Signal::uint("DoorsUnlockPressCounter", 24, 4).note("Event counter");
     pub const SPEED_ADJUST: Signal = Signal::uint("SpeedAdjustTotal", 32, 8).note(
         "Wraps 255 -> 0. +1/-1 per slow detent, +5/-5 per fast (clockwise positive); ENG takes the \
          signed 8-bit wrapping difference from the last frame as the mph change",

@@ -25,7 +25,10 @@ fn period(p: Period) -> String {
 
 fn physical_range(s: &Signal) -> (f64, f64) {
     let (lo, hi) = if s.signed {
-        (-(2f64.powi(s.len as i32 - 1)), 2f64.powi(s.len as i32 - 1) - 1.0)
+        (
+            -(2f64.powi(s.len as i32 - 1)),
+            2f64.powi(s.len as i32 - 1) - 1.0,
+        )
     } else {
         (0.0, 2f64.powi(s.len as i32) - 1.0)
     };
@@ -88,7 +91,11 @@ pub fn markdown() -> String {
             } else {
                 "unsigned"
             };
-            let invalid = if s.invalid { format!("0x{:X}", s.invalid_raw()) } else { String::new() };
+            let invalid = if s.invalid {
+                format!("0x{:X}", s.invalid_raw())
+            } else {
+                String::new()
+            };
             let mut notes: Vec<String> = s.values.iter().map(|(v, l)| format!("{v} {l}")).collect();
             if !s.comment.is_empty() {
                 notes.push(s.comment.to_string());
@@ -166,7 +173,13 @@ pub fn dbc() -> String {
                 notes.push(s.comment.to_string());
             }
             if !notes.is_empty() {
-                let _ = writeln!(out, "CM_ SG_ {} {} \"{}\";", m.id, s.name, dbc_escape(&notes.join(" ")));
+                let _ = writeln!(
+                    out,
+                    "CM_ SG_ {} {} \"{}\";",
+                    m.id,
+                    s.name,
+                    dbc_escape(&notes.join(" "))
+                );
             }
         }
     }
@@ -174,8 +187,11 @@ pub fn dbc() -> String {
 
     for m in MESSAGES {
         for s in m.signals.iter().filter(|s| !s.values.is_empty()) {
-            let values: Vec<String> =
-                s.values.iter().map(|(v, l)| format!("{v} \"{}\"", dbc_escape(l))).collect();
+            let values: Vec<String> = s
+                .values
+                .iter()
+                .map(|(v, l)| format!("{v} \"{}\"", dbc_escape(l)))
+                .collect();
             let _ = writeln!(out, "VAL_ {} {} {} ;", m.id, s.name, values.join(" "));
         }
     }
@@ -213,6 +229,8 @@ mod tests {
     }
 
     #[test]
+    // The literal is the f64 that 16-bit scaling really produces.
+    #[allow(clippy::excessive_precision)]
     fn numbers_print_cleanly() {
         assert_eq!(num(-3276.8000000000002), "-3276.8");
         assert_eq!(num(0.01), "0.01");
@@ -225,7 +243,11 @@ mod tests {
     fn dbc_has_every_message_and_mux_markers() {
         let d = dbc();
         for m in MESSAGES {
-            assert!(d.contains(&format!("BO_ {} {}:", m.id, m.name)), "{}", m.name);
+            assert!(
+                d.contains(&format!("BO_ {} {}:", m.id, m.name)),
+                "{}",
+                m.name
+            );
         }
         assert!(d.contains(" SG_ Mux M : 0|8@1+"));
         assert!(d.contains(" SG_ Ch27Current m8 : 40|16@1+"));

@@ -7,14 +7,24 @@ pub const NODE_ID: Signal = Signal::uint("NodeId", 0, 8).note("Matches the ID's 
 pub const POWER_STATE: Signal = Signal::uint("PowerState", 8, 2)
     .with_values(PowerState::VALUES)
     .note("PWR's value is authoritative; other nodes send the state they are acting on");
-pub const RESET_REASON: Signal = Signal::uint("ResetReason", 10, 4).with_values(ResetReason::VALUES);
-pub const UPTIME: Signal =
-    Signal::uint("Uptime", 16, 24).scaled(1.0, 0.0, "s").note("Since boot; saturates at 0xFFFFFF");
+pub const RESET_REASON: Signal =
+    Signal::uint("ResetReason", 10, 4).with_values(ResetReason::VALUES);
+pub const UPTIME: Signal = Signal::uint("Uptime", 16, 24)
+    .scaled(1.0, 0.0, "s")
+    .note("Since boot; saturates at 0xFFFFFF");
 pub const FW_MAJOR: Signal = Signal::uint("FirmwareMajor", 40, 8);
 pub const FW_MINOR: Signal = Signal::uint("FirmwareMinor", 48, 8);
 pub const FAULT_COUNT: Signal = Signal::uint("ActiveFaultCount", 56, 8).note("Saturates at 255");
 
-pub const SIGNALS: &[Signal] = &[NODE_ID, POWER_STATE, RESET_REASON, UPTIME, FW_MAJOR, FW_MINOR, FAULT_COUNT];
+pub const SIGNALS: &[Signal] = &[
+    NODE_ID,
+    POWER_STATE,
+    RESET_REASON,
+    UPTIME,
+    FW_MAJOR,
+    FW_MINOR,
+    FAULT_COUNT,
+];
 
 /// The HEARTBEAT definition for one node (each node has its own ID).
 pub const fn def(node: Node) -> MessageDef {

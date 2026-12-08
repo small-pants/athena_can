@@ -15,13 +15,15 @@ pub mod ovhd_switches {
     pub const DRL: Signal = Signal::flag("DRL", 5).note("1 AUTO, 0 OFF");
     pub const DOOR_LTS: Signal = Signal::flag("DoorLights", 6).note("1 ARM");
     pub const ENGINE_CUTOFF: Signal = Signal::flag("EngineCutoff", 7).note("Sensed. 1 CUTOFF");
-    pub const FRONT_WIPER: Signal = Signal::uint("FrontWiper", 8, 3).with_values(FrontWiper::VALUES);
+    pub const FRONT_WIPER: Signal =
+        Signal::uint("FrontWiper", 8, 3).with_values(FrontWiper::VALUES);
     pub const REAR_WIPER: Signal = Signal::uint("RearWiper", 11, 3).with_values(RearWiper::VALUES);
     pub const WASH_FRONT: Signal = Signal::flag("WashFront", 14).note("1 held");
     pub const WASH_REAR: Signal = Signal::flag("WashRear", 15).note("1 held");
     pub const FWD_DOME: Signal = Signal::uint("FwdDome", 16, 2).with_values(Dome::VALUES);
     pub const AFT_DOME: Signal = Signal::uint("AftDome", 18, 2).with_values(Dome::VALUES);
-    pub const INTERCOOLER: Signal = Signal::uint("Intercooler", 20, 2).with_values(Intercooler::VALUES);
+    pub const INTERCOOLER: Signal =
+        Signal::uint("Intercooler", 20, 2).with_values(Intercooler::VALUES);
     pub const AUX_FUEL: Signal = Signal::flag("AuxFuel", 22);
     pub const ENG_FAN: Signal = Signal::flag("EngFan", 23).note("1 ON (forced), 0 AUTO");
     pub const WHEEL_HEAT: Signal = Signal::flag("WheelHeat", 24);
@@ -29,10 +31,12 @@ pub mod ovhd_switches {
     pub const ENG_FIRE: Signal = Signal::flag("EngFireLamp", 26).note("Sensed. 1 FIRE lit");
     pub const AGENT_SQUIB: Signal = Signal::flag("AgentSquibLamp", 27).note("Sensed. 1 lit");
     pub const AGENT_DISCH: Signal = Signal::flag("AgentDischLamp", 28).note("Sensed. 1 lit");
-    pub const PREHEAT_COUNTER: Signal = Signal::uint("PreheatPressCounter", 32, 4).note("Event counter");
+    pub const PREHEAT_COUNTER: Signal =
+        Signal::uint("PreheatPressCounter", 32, 4).note("Event counter");
     pub const SHORE_EJECT_COUNTER: Signal =
         Signal::uint("ShorePwrEjectPressCounter", 36, 4).note("Event counter");
-    pub const REAR_DEF_COUNTER: Signal = Signal::uint("RearDefPressCounter", 40, 4).note("Event counter");
+    pub const REAR_DEF_COUNTER: Signal =
+        Signal::uint("RearDefPressCounter", 40, 4).note("Event counter");
 
     pub const DEF: MessageDef = MessageDef {
         id: ids::OVHD_SWITCHES,
@@ -308,7 +312,12 @@ mod tests {
 
     #[test]
     fn ovhd_analog_round_trip_and_bits() {
-        let m = OvhdAnalog { panel_level: 200, flood_level: 0, map_level: 255, lights: Lights::Test };
+        let m = OvhdAnalog {
+            panel_level: 200,
+            flood_level: 0,
+            map_level: 255,
+            lights: Lights::Test,
+        };
         let f = m.encode();
         assert_eq!((f.id, f.len), (0x201, 4));
         assert_eq!(f.bytes(), &[200, 0, 255, 2]);
